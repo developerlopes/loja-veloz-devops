@@ -1,0 +1,23 @@
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - pedidos
+
+  pedidos:
+    build: ./services/pedidos
+
+  pagamentos:
+    build: ./services/pagamentos
+
+  estoque:
+    build: ./services/estoque
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: pedidos
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
